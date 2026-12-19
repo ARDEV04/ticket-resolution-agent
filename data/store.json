@@ -1,0 +1,193 @@
+{
+ "today": "2026-12-10",
+ "return_window_days": 30,
+ "return_fee": 5.95,
+ "customers": {
+  "C-101": {
+   "name": "Maya Iyer",
+   "email": "maya.iyer@example.com",
+   "tier": "standard"
+  },
+  "C-102": {
+   "name": "Liam Carter",
+   "email": "liam.carter@example.com",
+   "tier": "premium"
+  },
+  "C-103": {
+   "name": "Sofia Rossi",
+   "email": "sofia.rossi@example.com",
+   "tier": "standard"
+  },
+  "C-104": {
+   "name": "Noah Kim",
+   "email": "noah.kim@example.com",
+   "tier": "standard"
+  },
+  "C-105": {
+   "name": "Ava Okafor",
+   "email": "ava.okafor@example.com",
+   "tier": "premium"
+  },
+  "C-106": {
+   "name": "Ethan Walker",
+   "email": "ethan.walker@example.com",
+   "tier": "standard"
+  }
+ },
+ "orders": {
+  "LC-10001": {
+   "customer_id": "C-101",
+   "status": "shipped",
+   "carrier": "UPS",
+   "eta": "2026-12-12",
+   "delivered_on": null,
+   "final_sale": false,
+   "item": "Trail running shoes",
+   "total": 89.0,
+   "refunded": 0.0
+  },
+  "LC-10002": {
+   "customer_id": "C-102",
+   "status": "processing",
+   "carrier": null,
+   "eta": "2026-12-14",
+   "delivered_on": null,
+   "final_sale": false,
+   "item": "Wool blanket",
+   "total": 64.5,
+   "refunded": 0.0
+  },
+  "LC-10003": {
+   "customer_id": "C-101",
+   "status": "delivered",
+   "carrier": "UPS",
+   "eta": "2026-11-29",
+   "delivered_on": "2026-11-30",
+   "final_sale": false,
+   "item": "Desk lamp",
+   "total": 42.0,
+   "refunded": 0.0
+  },
+  "LC-10004": {
+   "customer_id": "C-103",
+   "status": "delivered",
+   "carrier": "FedEx",
+   "eta": "2026-10-19",
+   "delivered_on": "2026-10-20",
+   "final_sale": false,
+   "item": "Rain jacket",
+   "total": 120.0,
+   "refunded": 0.0
+  },
+  "LC-10005": {
+   "customer_id": "C-104",
+   "status": "delivered",
+   "carrier": "USPS",
+   "eta": "2026-12-03",
+   "delivered_on": "2026-12-03",
+   "final_sale": true,
+   "item": "Clearance backpack",
+   "total": 35.0,
+   "refunded": 0.0
+  },
+  "LC-10006": {
+   "customer_id": "C-102",
+   "status": "out_for_delivery",
+   "carrier": "FedEx",
+   "eta": "2026-12-10",
+   "delivered_on": null,
+   "final_sale": false,
+   "item": "Water bottle set",
+   "total": 28.0,
+   "refunded": 0.0
+  },
+  "LC-10007": {
+   "customer_id": "C-105",
+   "status": "cancelled",
+   "carrier": null,
+   "eta": null,
+   "delivered_on": null,
+   "final_sale": false,
+   "item": "Yoga mat",
+   "total": 30.0,
+   "refunded": 0.0
+  },
+  "LC-10008": {
+   "customer_id": "C-106",
+   "status": "delivered",
+   "carrier": "UPS",
+   "eta": "2026-12-08",
+   "delivered_on": "2026-12-08",
+   "final_sale": false,
+   "item": "Bluetooth speaker",
+   "total": 79.99,
+   "refunded": 0.0
+  },
+  "LC-10009": {
+   "customer_id": "C-103",
+   "status": "shipped",
+   "carrier": "DHL",
+   "eta": "2026-12-18",
+   "delivered_on": null,
+   "final_sale": false,
+   "item": "Ceramic mug set",
+   "total": 36.0,
+   "refunded": 0.0
+  },
+  "LC-10010": {
+   "customer_id": "C-101",
+   "status": "delivered",
+   "carrier": "USPS",
+   "eta": "2026-11-12",
+   "delivered_on": "2026-11-12",
+   "final_sale": false,
+   "item": "Leather wallet",
+   "total": 55.0,
+   "refunded": 0.0
+  },
+  "LC-10011": {
+   "customer_id": "C-104",
+   "status": "delivered",
+   "carrier": "UPS",
+   "eta": "2026-11-09",
+   "delivered_on": "2026-11-09",
+   "final_sale": false,
+   "item": "Cotton sweater",
+   "total": 68.0,
+   "refunded": 0.0
+  },
+  "LC-10012": {
+   "customer_id": "C-105",
+   "status": "processing",
+   "carrier": null,
+   "eta": "2026-12-13",
+   "delivered_on": null,
+   "final_sale": false,
+   "item": "Standing desk mat",
+   "total": 47.5,
+   "refunded": 0.0
+  },
+  "LC-10013": {
+   "customer_id": "C-106",
+   "status": "delivered",
+   "carrier": "FedEx",
+   "eta": "2026-12-01",
+   "delivered_on": "2026-12-01",
+   "final_sale": false,
+   "item": "Insulated flask",
+   "total": 24.0,
+   "refunded": 0.0
+  },
+  "LC-10014": {
+   "customer_id": "C-102",
+   "status": "shipped",
+   "carrier": "USPS",
+   "eta": "2026-12-11",
+   "delivered_on": null,
+   "final_sale": false,
+   "item": "Hiking socks 3-pack",
+   "total": 18.0,
+   "refunded": 0.0
+  }
+ }
+}

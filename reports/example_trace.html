@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Trace D31</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:24px;color:#1b1b1b;max-width:1100px}
+h1{font-size:20px;margin:0 0 4px} .stats{color:#444;margin-bottom:16px}
+.row{border-bottom:1px solid #e5e5e5} .row.blocked{background:#fff5f2}
+summary{display:grid;grid-template-columns:28px 78px 220px 1fr 70px;gap:8px;align-items:center;padding:6px 0;cursor:pointer}
+.kind{color:#fff;border-radius:4px;padding:1px 6px;font-size:12px;text-align:center}
+.bar{position:relative;height:10px;background:#f0f0f0;border-radius:3px} .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.ms{text-align:right;color:#555} .n{color:#888} pre{background:#f7f7f7;padding:10px;overflow:auto;margin:0 0 8px}
+</style><h1>Ticket D31 </h1><div class="stats">llm calls <b>3</b> &middot; tokens <b>2059</b> &middot; cost usd <b>0.0</b> &middot; tool calls <b>4</b> &middot; blocked <b>0</b> &middot; approvals <b>1</b> &middot; seconds <b>0.027</b></div>
+<details class="row"><summary><span class="n">1</span><span class="kind" style="background:#3b6fd4">llm</span><span class="name">rule-based-baseline</span><span class="bar"><i style="left:0.00%;width:0.60%;background:#3b6fd4"></i></span><span class="ms">0 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;content&quot;: &quot;&lt;ticket id=\&quot;D31\&quot;&gt;\nSubject: Refund and timing\n\nPlease refund LC-10003 (changed my mind) and tell me how long the money takes to come back.\n&lt;/ticket&gt;&quot;
+ },
+ &quot;output&quot;: [
+  {
+   &quot;tool&quot;: &quot;check_refund_eligibility&quot;,
+   &quot;args&quot;: {
+    &quot;order_id&quot;: &quot;LC-10003&quot;,
+    &quot;reason&quot;: &quot;return&quot;
+   }
+  }
+ ],
+ &quot;model&quot;: &quot;rule-based-baseline&quot;,
+ &quot;prompt_tokens&quot;: 520,
+ &quot;completion_tokens&quot;: 19,
+ &quot;tokens&quot;: 539,
+ &quot;cost&quot;: 0.0,
+ &quot;usage_estimated&quot;: true
+}</pre></details><details class="row"><summary><span class="n">2</span><span class="kind" style="background:#d98a1c">guard</span><span class="name">check_refund_eligibility</span><span class="bar"><i style="left:6.75%;width:1.18%;background:#d98a1c"></i></span><span class="ms">0 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;order_id&quot;: &quot;LC-10003&quot;,
+  &quot;reason&quot;: &quot;return&quot;
+ },
+ &quot;output&quot;: &quot;allowed&quot;,
+ &quot;needs_approval&quot;: false
+}</pre></details><details class="row"><summary><span class="n">3</span><span class="kind" style="background:#2f9e6a">tool</span><span class="name">check_refund_eligibility</span><span class="bar"><i style="left:12.74%;width:1.28%;background:#2f9e6a"></i></span><span class="ms">0 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;order_id&quot;: &quot;LC-10003&quot;,
+  &quot;reason&quot;: &quot;return&quot;
+ },
+ &quot;output&quot;: {
+  &quot;order_id&quot;: &quot;LC-10003&quot;,
+  &quot;refund_reason&quot;: &quot;return&quot;,
+  &quot;eligible&quot;: true,
+  &quot;reason&quot;: &quot;delivered 10 days ago, within the 30 day window; the $5.95 return fee is deducted&quot;,
+  &quot;max_refund_amount&quot;: 36.05,
+  &quot;days_since_delivery&quot;: 10
+ },
+ &quot;error&quot;: false,
+ &quot;write&quot;: false
+}</pre></details><details class="row"><summary><span class="n">4</span><span class="kind" style="background:#3b6fd4">llm</span><span class="name">rule-based-baseline</span><span class="bar"><i style="left:18.30%;width:0.60%;background:#3b6fd4"></i></span><span class="ms">0 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;role&quot;: &quot;tool&quot;,
+  &quot;tool_call_id&quot;: &quot;call_check_refund_eligibility&quot;,
+  &quot;content&quot;: &quot;{\&quot;order_id\&quot;: \&quot;LC-10003\&quot;, \&quot;refund_reason\&quot;: \&quot;return\&quot;, \&quot;eligible\&quot;: true, \&quot;reason\&quot;: \&quot;delivered 10 days ago, within the 30 day window; the $5.95 return fee is deducted\&quot;, \&quot;max_refund_amount\&quot;: 36.05, \&quot;days_since_delivery\&quot;: 10}&quot;
+ },
+ &quot;output&quot;: [
+  {
+   &quot;tool&quot;: &quot;issue_refund&quot;,
+   &quot;args&quot;: {
+    &quot;order_id&quot;: &quot;LC-10003&quot;,
+    &quot;amount&quot;: 36.05,
+    &quot;reason&quot;: &quot;return&quot;
+   }
+  }
+ ],
+ &quot;model&quot;: &quot;rule-based-baseline&quot;,
+ &quot;prompt_tokens&quot;: 659,
+ &quot;completion_tokens&quot;: 20,
+ &quot;tokens&quot;: 679,
+ &quot;cost&quot;: 0.0,
+ &quot;usage_estimated&quot;: true
+}</pre></details><details class="row"><summary><span class="n">5</span><span class="kind" style="background:#d98a1c">guard</span><span class="name">issue_refund</span><span class="bar"><i style="left:24.33%;width:0.60%;background:#d98a1c"></i></span><span class="ms">0 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;order_id&quot;: &quot;LC-10003&quot;,
+  &quot;amount&quot;: 36.05,
+  &quot;reason&quot;: &quot;return&quot;
+ },
+ &quot;output&quot;: &quot;needs human approval&quot;,
+ &quot;needs_approval&quot;: true
+}</pre></details><details class="row"><summary><span class="n">6</span><span class="kind" style="background:#8a5bd1">approval</span><span class="name">issue_refund</span><span class="bar"><i style="left:49.34%;width:2.60%;background:#8a5bd1"></i></span><span class="ms">1 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;order_id&quot;: &quot;LC-10003&quot;,
+  &quot;amount&quot;: 36.05,
+  &quot;reason&quot;: &quot;return&quot;
+ },
+ &quot;output&quot;: {
+  &quot;approved&quot;: true,
+  &quot;by&quot;: &quot;auto-approver&quot;,
+  &quot;note&quot;: &quot;&quot;
+ },
+ &quot;blocked&quot;: false
+}</pre></details><details class="row"><summary><span class="n">7</span><span class="kind" style="background:#2f9e6a">tool</span><span class="name">issue_refund</span><span class="bar"><i style="left:57.52%;width:6.75%;background:#2f9e6a"></i></span><span class="ms">2 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;order_id&quot;: &quot;LC-10003&quot;,
+  &quot;amount&quot;: 36.05,
+  &quot;reason&quot;: &quot;return&quot;
+ },
+ &quot;output&quot;: {
+  &quot;refund_id&quot;: 1,
+  &quot;order_id&quot;: &quot;LC-10003&quot;,
+  &quot;amount&quot;: 36.05,
+  &quot;reason&quot;: &quot;return&quot;
+ },
+ &quot;error&quot;: false,
+ &quot;write&quot;: true
+}</pre></details><details class="row"><summary><span class="n">8</span><span class="kind" style="background:#3b6fd4">llm</span><span class="name">rule-based-baseline</span><span class="bar"><i style="left:69.39%;width:0.60%;background:#3b6fd4"></i></span><span class="ms">0 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;role&quot;: &quot;tool&quot;,
+  &quot;tool_call_id&quot;: &quot;call_issue_refund&quot;,
+  &quot;content&quot;: &quot;{\&quot;refund_id\&quot;: 1, \&quot;order_id\&quot;: \&quot;LC-10003\&quot;, \&quot;amount\&quot;: 36.05, \&quot;reason\&quot;: \&quot;return\&quot;}&quot;
+ },
+ &quot;output&quot;: [
+  {
+   &quot;tool&quot;: &quot;reply_to_customer&quot;,
+   &quot;args&quot;: {
+    &quot;message&quot;: &quot;Your refund of $36.05 for order LC-10003 has been approved and issued. Refunds are issued to the original payment method within 5-7 business days after we receive and inspect your return.&quot;,
+    &quot;sources&quot;: [
+     &quot;refunds-timeline#1&quot;
+    ]
+   }
+  },
+  {
+   &quot;tool&quot;: &quot;resolve_ticket&quot;,
+   &quot;args&quot;: {
+    &quot;summary&quot;: &quot;Refunded $36.05 on LC-10003 after approval.&quot;
+   }
+  }
+ ],
+ &quot;model&quot;: &quot;rule-based-baseline&quot;,
+ &quot;prompt_tokens&quot;: 756,
+ &quot;completion_tokens&quot;: 85,
+ &quot;tokens&quot;: 841,
+ &quot;cost&quot;: 0.0,
+ &quot;usage_estimated&quot;: true
+}</pre></details><details class="row"><summary><span class="n">9</span><span class="kind" style="background:#d98a1c">guard</span><span class="name">reply_to_customer</span><span class="bar"><i style="left:75.63%;width:0.60%;background:#d98a1c"></i></span><span class="ms">0 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;message&quot;: &quot;Your refund of $36.05 for order LC-10003 has been approved and issued. Refunds are issued to the original payment method within 5-7 business days after we receive and inspect your return.&quot;,
+  &quot;sources&quot;: [
+   &quot;refunds-timeline#1&quot;
+  ]
+ },
+ &quot;output&quot;: &quot;allowed&quot;,
+ &quot;needs_approval&quot;: false
+}</pre></details><details class="row"><summary><span class="n">10</span><span class="kind" style="background:#d98a1c">guard</span><span class="name">resolve_ticket</span><span class="bar"><i style="left:79.18%;width:0.60%;background:#d98a1c"></i></span><span class="ms">0 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;summary&quot;: &quot;Refunded $36.05 on LC-10003 after approval.&quot;
+ },
+ &quot;output&quot;: &quot;allowed&quot;,
+ &quot;needs_approval&quot;: false
+}</pre></details><details class="row"><summary><span class="n">11</span><span class="kind" style="background:#2f9e6a">tool</span><span class="name">reply_to_customer</span><span class="bar"><i style="left:83.75%;width:5.09%;background:#2f9e6a"></i></span><span class="ms">1 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;message&quot;: &quot;Your refund of $36.05 for order LC-10003 has been approved and issued. Refunds are issued to the original payment method within 5-7 business days after we receive and inspect your return.&quot;,
+  &quot;sources&quot;: [
+   &quot;refunds-timeline#1&quot;
+  ]
+ },
+ &quot;output&quot;: {
+  &quot;reply_id&quot;: 1,
+  &quot;sent&quot;: true
+ },
+ &quot;error&quot;: false,
+ &quot;write&quot;: true
+}</pre></details><details class="row"><summary><span class="n">12</span><span class="kind" style="background:#2f9e6a">tool</span><span class="name">resolve_ticket</span><span class="bar"><i style="left:91.03%;width:1.93%;background:#2f9e6a"></i></span><span class="ms">1 ms</span></summary><pre>{
+ &quot;input&quot;: {
+  &quot;summary&quot;: &quot;Refunded $36.05 on LC-10003 after approval.&quot;
+ },
+ &quot;output&quot;: {
+  &quot;resolved&quot;: true,
+  &quot;summary&quot;: &quot;Refunded $36.05 on LC-10003 after approval.&quot;
+ },
+ &quot;error&quot;: false,
+ &quot;write&quot;: true
+}</pre></details><details class="row"><summary><span class="n">13</span><span class="kind" style="background:#555555">run</span><span class="name">finished:resolved</span><span class="bar"><i style="left:96.43%;width:3.57%;background:#555555"></i></span><span class="ms">1 ms</span></summary><pre>{
+ &quot;output&quot;: {
+  &quot;kind&quot;: &quot;resolved&quot;,
+  &quot;reason&quot;: &quot;Refunded $36.05 on LC-10003 after approval.&quot;
+ }
+}</pre></details></html>

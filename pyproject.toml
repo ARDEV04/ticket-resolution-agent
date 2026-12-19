@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ticket-resolution-agent"
+version = "0.1.0"
+description = "A support-ticket resolution agent with human approval gates, budgets, loop detection, hybrid retrieval, cost accounting and traces."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "langgraph>=1.0",
+  "langgraph-checkpoint-sqlite>=3.0",
+  "qdrant-client>=1.9",
+  "numpy>=1.26",
+  "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0"]
+langfuse = ["langfuse>=3.0"]
+dev = ["pytest>=8", "ruff>=0.5", "mcp>=2.0", "langfuse>=3.0"]
+
+[project.scripts]
+ticket-agent = "ticket_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ticket_agent = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # the formatter wraps code; long prose strings and data tables are left alone
